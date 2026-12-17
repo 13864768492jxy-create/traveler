@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070808">
+<meta name="robots" content="noindex,nofollow">
+<title>旅人 · 十二屏循环放映</title>
+<meta name="description" content="三联投影与九只枕头。八分钟，无声，循环放映。">
+<meta property="og:title" content="旅人 · 十二屏循环放映">
+<meta property="og:description" content="三联投影与九只枕头。八分钟，无声，循环放映。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://13864768492jxy-create.github.io/traveler/poster.jpg">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css">
+<link rel="preload" as="image" href="poster.jpg">
+<script src="hls.min.js" defer></script>
+<script src="screen.js" defer></script>
+</head>
+<body>
+<main id="cinema" aria-label="旅人，十二屏循环放映">
+<video id="film" preload="auto" poster="poster.jpg" autoplay muted playsinline webkit-playsinline loop aria-label="旅人，三联投影与九只枕头，八分钟无声循环影像"></video>
+<header>
+ <div class="signature"><h1>旅人</h1><span>十二屏循环放映</span></div>
+ <button id="share" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v9h16v-9h-2"/></svg>分享</button>
+</header>
+<section id="action" hidden><button id="restart"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></svg><span>播放</span></button></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<footer>
+ <div class="track"><div id="line"></div><div id="ticks"></div><input id="seek" type="range" min="0" max="11519" value="0" step="1" aria-label="放映进度"></div>
+ <div class="bar">
+ <div class="transport">
+  <button id="toggle" aria-label="播放">
+   <svg viewBox="0 0 24 24"><path id="icon" stroke="none" fill="currentColor" d="M6 3 21 12 6 21Z"/></svg>
+  </button>
+  <span id="stamp"><span id="pos">00:00</span><span class="total"> / 08:00</span></span>
+ </div>
+ <nav aria-label="段落">
+ <button data-t="11.5">水田</button><button data-t="194">九枕入湖</button><button data-t="223.5">湖礁</button><button data-t="320">九枕进站</button><button data-t="332.5">站厅</button><button data-t="466">看首尾</button>
+ </nav>
+ <button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path id="corners" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>全屏</span></button>
+ </div>
+</footer>
+<noscript>请在支持 JavaScript 的浏览器中播放《旅人》。</noscript>
+</main>
+</body></html>

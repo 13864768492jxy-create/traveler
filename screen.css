@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f4f3ee;--gutter:clamp(18px,4vw,76px);--progress:0%}
+body{margin:0;background:#070808;color:var(--paper);font:1rem/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main,video{position:fixed;inset:0;width:100%;height:100%;background:#070808}
+main{isolation:isolate;overflow:hidden;touch-action:manipulation}
+video{position:absolute;object-fit:contain;cursor:pointer}
+header,footer{position:absolute;width:100%;transition:opacity .45s;user-select:none;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+header{top:0;display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top) + clamp(12px,3.8vh,54px));padding-bottom:10vh;background:linear-gradient(#050606e6,transparent);pointer-events:none}
+header button{pointer-events:auto}
+.signature,.bar,button,nav,.transport{display:flex;align-items:center}
+.signature{gap:18px}
+h1{font:500 1.55rem/1.1 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.24em;margin:0}
+.signature span{font-size:.875rem;letter-spacing:.19em;color:#ccceca}
+button{appearance:none;gap:8px;padding:0;border:0;color:inherit;background:none;font:inherit;font-size:.9375rem;cursor:pointer;min-height:44px;justify-content:center;letter-spacing:.04em;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:1px solid #c3e2d3;outline-offset:3px}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+footer{bottom:0;background:linear-gradient(transparent,#020404e6 80%);padding-top:9vh;padding-bottom:calc(env(safe-area-inset-bottom) + clamp(12px,3.3vh,44px));pointer-events:none}
+footer .track,.bar{pointer-events:auto}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2vw}
+#full{justify-self:end}
+#toggle{width:44px;margin-left:-12px}
+.transport{gap:6px}
+#stamp{font: .875rem/1.3 ui-monospace,Menlo,monospace;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{color:#b4b7b6}
+nav{gap:clamp(17px,3.1vw,58px);justify-content:space-between}
+nav button{color:#d6d6d3;transition:color .15s}
+button:hover,nav button[aria-current]{color:#fff}
+.track{position:relative;height:38px}
+#line,#ticks{position:absolute;left:0;right:0;height:2px;top:calc(50% - 1px)}
+#line{background:linear-gradient(to right,var(--paper) var(--progress),#ffffff52 var(--progress))}
+#line::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--paper);top:-4px;left:var(--progress);transform:translateX(-50%)}
+#ticks i{position:absolute;top:-2px;height:6px;width:1px;background:#fff9}
+input{width:100%;height:100%;inset:0;margin:0;position:absolute;cursor:pointer;appearance:none;opacity:0;touch-action:none}
+.track:focus-within #line{box-shadow:0 0 0 1px #fff6}
+main.rest,main.rest video{cursor:none}
+main.rest header,main.rest footer,main.rest header button,main.rest footer *{opacity:0;pointer-events:none}
+#notice{position:absolute;top:calc(50% + 44px);left:50%;transform:translateX(-50%);border-radius:4px;color:#f7f7f7;background:#070808cc;padding:8px 16px;pointer-events:none;text-align:center;font-size:.9375rem}
+#notice:empty,[hidden]{display:none!important}
+#action{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#restart{border:1px solid #ffffff91;background:#080a09c9;border-radius:30px;padding:0 26px;min-height:52px;pointer-events:auto}
+@media(max-width:850px){.bar{grid-template-columns:1fr 1fr;gap:0}nav{grid-column:1/-1;grid-row:2;gap:6px}nav button{font-size:.875rem;letter-spacing:0}#full{grid-column:2;grid-row:1}.track{height:30px}.signature{gap:10px}.signature span{letter-spacing:.08em}h1{font-size:1.35rem}}
+@media(max-width:365px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav button{min-height:34px}.signature span{font-size:.8125rem}}
+@media(max-height:520px) and (orientation:landscape){header{padding-top:max(0px,env(safe-area-inset-top))}footer{padding-bottom:max(0px,env(safe-area-inset-bottom))}.bar{grid-template-columns:auto 1fr auto;gap:3vw}nav{grid-column:2;grid-row:1;gap:2px}#full{grid-column:3}#full span,.total{display:none}#full,#share{min-width:36px}.track{height:26px}nav button{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
